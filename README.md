@@ -18,7 +18,7 @@ This project is an **AI-powered contract analysis tool** that processes **legal 
 📂 automated_contract_analysis/
 │── 📂 Data/
 │   ├── 📂 sample_contracts/        # Stores generated sample contracts (.pdf, .docx)
-│   ├── 📂 extracted_texts/         # Stores extracted .txt files
+│   ├── 📂 extracted_texts/         # Stores extracted .txt files from contracts
 │   ├── 📂 results/                 # Stores analysis outputs
 │── 📜 generate.py                  # Generates sample contracts for testing
 │── 📜 get_txt.py                    # Extracts text from PDF/DOCX contracts
@@ -51,7 +51,7 @@ This project uses OpenAI's GPT-4. Set up your API key:
 export OPENAI_API_KEY="your_openai_api_key"
 ```
 Or, create a `.env` file and add:
-```
+```bash
 OPENAI_API_KEY=your_openai_api_key
 ```
 
@@ -70,7 +70,7 @@ streamlit run app.py
 ### 📌 Generate & Analyze Sample Contracts (CLI)
 ```bash
 python generate.py     # Generates sample contracts
-python get_txt.py      # Extracts text from PDF/DOCX contracts
+python get_txt.py      # Extracts text from contracts
 python prompt.py       # Runs GPT-4 contract analysis
 ```
 
@@ -96,3 +96,4 @@ MIT License © 2024 Automated Contract Analysis
 ---
 
 Happy coding! 📝✨
+
