@@ -6,7 +6,8 @@ from contract_prompt import build_analysis_prompt
 llm = ChatOpenAI(model_name="gpt-4", temperature=0.7)
 
 def analyze_contract(contract_text):
-    """Analyzes contract text to identify loopholes and inconsistencies using OpenAI GPT-4    prompt = build_analysis_prompt(contract_text)
+    """Analyzes contract text to identify loopholes and inconsistencies using OpenAI GPT-4."""
+    prompt = build_analysis_prompt(contract_text)
     response = llm.predict(prompt)
     return response
 
