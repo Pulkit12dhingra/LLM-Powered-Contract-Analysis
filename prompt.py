@@ -1,25 +1,13 @@
 import os
 from langchain.chat_models import ChatOpenAI
-from langchain.prompts import PromptTemplate
+from contract_prompt import build_analysis_prompt
 
 # Load OpenAI GPT-4 Model
 llm = ChatOpenAI(model_name="gpt-4", temperature=0.7)
 
 def analyze_contract(contract_text):
     """Analyzes contract text to identify loopholes and inconsistencies using OpenAI GPT-4."""
-    prompt_template = PromptTemplate(
-        input_variables=["contract"],
-        template="""
-        Given the following supply chain contract:
-        
-        {contract}
-        
-        Identify any potential loopholes, vague clauses, missing penalties, or compliance risks. 
-        Provide a structured analysis of the risks found.
-        """
-    )
-    
-    prompt = prompt_template.format(contract=contract_text)
+    prompt = build_analysis_prompt(contract_text)
     response = llm.predict(prompt)
     return response
 

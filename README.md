@@ -8,6 +8,8 @@ This project is an **AI-powered contract analysis tool** that processes **legal 
 - **Analyze Loopholes**: Uses **GPT-4** to detect vague clauses, missing penalties, and potential disputes.
 - **User-Friendly Interface**: Built using **Streamlit** for easy interaction.
 
+**Important:** AI-generated contract analysis is untrusted, advisory output—not legal advice or an authoritative compliance decision. Independently verify all findings with qualified reviewers.
+
 ---
 
 ## 🏗️ Project Structure
