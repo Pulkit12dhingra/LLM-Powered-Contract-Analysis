@@ -1,9 +1,9 @@
 import os
-import fitz  # PyMuPDF for PDF extraction
-import docx
 
 def extract_text_from_pdf(pdf_path):
     """Extracts text from a PDF file."""
+    import fitz  # PyMuPDF is only needed for PDF files.
+
     text = ""
     try:
         with fitz.open(pdf_path) as doc:
@@ -13,13 +13,35 @@ def extract_text_from_pdf(pdf_path):
         print(f"Error extracting text from {pdf_path}: {e}")
     return text
 
+def _word_lines(container, elements):
+    """Walk the direct children of a document body or table cell in Word order."""
+    paragraphs = iter(container.paragraphs)
+    tables = iter(container.tables)
+    for element in elements:
+        if element.tag.endswith("}p"):
+            yield next(paragraphs).text
+        elif element.tag.endswith("}tbl"):
+            seen = set()
+            for row in next(tables).rows:
+                fields = []
+                for cell in row.cells:
+                    # A merged cell occupies several grid slots. Keep its text only in the first.
+                    if cell._tc in seen:
+                        fields.append("")
+                    else:
+                        seen.add(cell._tc)
+                        fields.append("\n".join(_word_lines(cell, cell._tc)))
+                yield "\t".join(fields)
+
+
 def extract_text_from_docx(docx_path):
-    """Extracts text from a DOCX file."""
+    """Read paragraphs and table rows in order, separating cells with tabs."""
+    import docx
+
     text = ""
     try:
         doc = docx.Document(docx_path)
-        for para in doc.paragraphs:
-            text += para.text + "\n"
+        text = "".join(line + "\n" for line in _word_lines(doc, doc.element.body))
     except Exception as e:
         print(f"Error extracting text from {docx_path}: {e}")
     return text

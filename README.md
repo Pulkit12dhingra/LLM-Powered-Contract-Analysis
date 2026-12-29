@@ -59,6 +59,13 @@ OPENAI_API_KEY=your_openai_api_key
 
 ## 🛠️ Usage
 
+DOCX extraction follows the order of paragraphs and tables in the document body.
+Each row ends with a newline and tabs separate cells, including empty cells.
+Merged cells contribute their text once. Paragraphs and nested tables inside a cell
+stay in order. Run the offline extraction tests with
+`python -m pip install python-docx` and `python -m unittest discover -s tests -v`.
+No model or API key is needed for these tests.
+
 ### 📌 Run the Streamlit App
 ```bash
 streamlit run app.py
